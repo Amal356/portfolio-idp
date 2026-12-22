@@ -1,0 +1,29 @@
+{{- range .Values.services }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $.Values.application }}-{{ . }}
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: {{ required "Indiquez l'adresse du depot Git (depot)" $.Values.depot }}
+    targetRevision: {{ $.Values.branche }}
+    path: helm/{{ . }}
+    helm:
+      releaseName: {{ $.Values.application }}-{{ . }}
+      valueFiles:
+        - values.yaml
+        # Version deployee : ce fichier est mis a jour par les pipelines
+        - ../../gitops/environnements/{{ $.Values.environnement }}/{{ . }}.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ $.Values.application }}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+{{- end }}

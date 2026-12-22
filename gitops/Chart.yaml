@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gitops
+description: Applications ArgoCD du Portfolio (une par microservice)
+type: application
+version: 1.0.0

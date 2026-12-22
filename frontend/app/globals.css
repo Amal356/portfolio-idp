@@ -1,0 +1,59 @@
+:root {
+  --fond: #f3f6f4;
+  --encre: #14261f;
+  --doux: #4c6158;
+  --trait: #c3d0c9;
+  --accent: #0b6b4b;
+  --sombre: #12241d;
+  --alerte: #a32a18;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 1.0625rem/1.6 ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+}
+.entete, main, footer { padding-inline: max(1.25rem, calc((100vw - 64rem) / 2)); }
+.entete { padding-block: clamp(3rem, 9vw, 7rem) 3rem; }
+.titre-metier { margin: 0; color: var(--accent); font-weight: 600; }
+h1 { margin: 0; font-size: clamp(3.5rem, 13vw, 8rem); line-height: 1; letter-spacing: -0.045em; }
+.presentation { max-width: 38em; font-size: 1.25rem; margin: 1.5rem 0 2rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+a { color: var(--accent); text-underline-offset: 0.25em; padding-block: 0.4rem; }
+section { border-top: 1px solid var(--trait); padding-block: 2.5rem; display: grid; gap: 1.5rem; }
+h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+h3 { margin: 0 0 0.25rem; font-size: 1.1875rem; }
+.projets { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.projets p { margin: 0; max-width: 38em; }
+.projets .outils { color: var(--doux); }
+dl { margin: 0; display: grid; gap: 0.75rem; }
+dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
+dt { font-weight: 600; }
+dd { margin: 0; overflow-wrap: anywhere; }
+form { display: grid; gap: 0.4rem; max-width: 34rem; }
+label { font-weight: 600; margin-top: 0.75rem; }
+input, textarea {
+  font: inherit; color: inherit; background: #fff; width: 100%;
+  border: 1px solid #7b8f85; border-radius: 6px; padding: 0.6rem 0.75rem;
+}
+[aria-invalid='true'] { border-color: var(--alerte); }
+.erreur { color: var(--alerte); }
+button {
+  justify-self: start; margin-top: 1rem; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 0.7rem 1.25rem;
+}
+button:hover { background: #08533a; }
+button:disabled { opacity: 0.6; cursor: progress; }
+:focus-visible { outline: 3px solid #e2a21b; outline-offset: 2px; }
+footer { background: var(--sombre); color: #dfeae4; padding-block: 2.5rem; margin-top: 2rem; }
+footer h2 { font-size: 1.125rem; margin-bottom: 1rem; }
+@media (min-width: 52rem) {
+  section { grid-template-columns: 14rem 1fr; }
+}
+@media (max-width: 30rem) {
+  dl div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

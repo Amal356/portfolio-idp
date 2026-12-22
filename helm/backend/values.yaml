@@ -1,0 +1,35 @@
+# Nom commun aux deux microservices
+application: portfolio
+
+image:
+  repository: harbor.tp.lan/portfolio/backend
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+# Compte Harbor en lecture seule (cree par Ansible)
+imagePullSecrets: [harbor-pull]
+
+replicas: 2
+port: 4000
+
+# Variables d'environnement libres
+env:
+  LOG_LEVEL: info
+
+# Secrets injectes par Vault au demarrage du pod
+vault:
+  actif: true
+  role: portfolio
+  chemin: secret/data/portfolio
+
+opentelemetry:
+  endpoint: http://otel-collector.monitoring.svc:4318
+
+supervision:
+  active: true
+  chemin: /metrics
+tableauDeBord:
+  actif: true
+
+resources:
+  requests: {cpu: 20m, memory: 80Mi}
+  limits: {memory: 192Mi}

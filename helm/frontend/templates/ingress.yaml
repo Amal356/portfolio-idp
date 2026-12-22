@@ -1,0 +1,21 @@
+{{- if .Values.ingress.active }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "app.nom" . }}
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  ingressClassName: {{ .Values.ingress.classe }}
+  rules:
+    - host: {{ .Values.ingress.hote | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "app.nom" . }}
+                port:
+                  name: http
+{{- end }}

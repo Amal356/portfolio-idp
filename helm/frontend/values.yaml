@@ -1,0 +1,32 @@
+# Nom commun aux deux microservices
+application: portfolio
+
+image:
+  repository: harbor.tp.lan/portfolio/frontend
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+# Compte Harbor en lecture seule (cree par Ansible)
+imagePullSecrets: [harbor-pull]
+
+replicas: 2
+port: 3000
+
+# Variables d'environnement libres
+env:
+  BACKEND_URL: http://portfolio-backend:4000
+
+ingress:
+  active: true
+  classe: traefik
+  hote: portfolio.tp.lan
+
+opentelemetry:
+  endpoint: http://otel-collector.monitoring.svc:4318
+
+supervision:
+  active: true
+  chemin: /api/metrics
+
+resources:
+  requests: {cpu: 20m, memory: 96Mi}
+  limits: {memory: 256Mi}

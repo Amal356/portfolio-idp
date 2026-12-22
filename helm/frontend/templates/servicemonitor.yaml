@@ -1,0 +1,16 @@
+{{- if .Values.supervision.active }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "app.nom" . }}
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "app.selecteur" . | nindent 6 }}
+  endpoints:
+    - port: http
+      path: {{ .Values.supervision.chemin }}
+      interval: 30s
+{{- end }}

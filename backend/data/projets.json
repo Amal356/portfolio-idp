@@ -1,0 +1,20 @@
+[
+  {
+    "id": "idp",
+    "titre": "Plateforme développeur interne",
+    "resume": "Un formulaire Backstage génère le dépôt, le code, les pipelines, les charts Helm et la supervision d'une application.",
+    "outils": ["Backstage", "ArgoCD", "Helm"]
+  },
+  {
+    "id": "cluster",
+    "titre": "Cluster Kubernetes à trois nœuds",
+    "resume": "K3s installé par des rôles Ansible rejouables : relancer le playbook ne change rien si tout est déjà en place.",
+    "outils": ["Ansible", "K3s", "Traefik"]
+  },
+  {
+    "id": "registre",
+    "titre": "Registre d'images privé",
+    "resume": "Harbor en HTTPS avec une autorité de certification interne, reconnue par tous les nœuds du cluster.",
+    "outils": ["Harbor", "TLS", "Helm"]
+  }
+]

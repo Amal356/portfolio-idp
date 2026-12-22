@@ -1,0 +1,6 @@
+# "depot" est fourni par l'application racine creee avec Ansible
+depot: ""
+branche: main
+application: portfolio
+environnement: dev
+services: [backend, frontend]

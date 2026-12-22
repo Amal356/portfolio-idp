@@ -1,0 +1,11 @@
+{
+  "nom": "Amal",
+  "titre": "DevOps & Platform Engineering",
+  "presentation": "J'automatise le chemin entre un commit et la production : infrastructure décrite en code, déploiements suivis dans Git, et de quoi comprendre ce qui se passe une fois en ligne.",
+  "competences": [
+    { "domaine": "Infrastructure", "outils": ["Linux", "Ansible", "K3s", "Helm"] },
+    { "domaine": "Livraison", "outils": ["GitHub Actions", "GitLab CI", "Jenkins", "ArgoCD"] },
+    { "domaine": "Sécurité", "outils": ["Vault", "Trivy", "Snyk", "Checkov"] },
+    { "domaine": "Observabilité", "outils": ["Prometheus", "Grafana", "OpenTelemetry"] }
+  ]
+}

@@ -1,0 +1,13 @@
+{{- if .Values.tableauDeBord.actif }}
+# Detecte et charge automatiquement par Grafana
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.application }}-tableau-de-bord
+  labels:
+    {{- include "app.labels" . | nindent 4 }}
+    grafana_dashboard: "1"
+data:
+  {{ .Values.application }}.json: |-
+    {{- .Files.Get "tableaux/application.json" | nindent 4 }}
+{{- end }}

@@ -1,3 +1,3 @@
 # Modifie automatiquement par les pipelines CI/CD
 image:
-  tag: "1.0.0"
+  tag: "a36fda47"

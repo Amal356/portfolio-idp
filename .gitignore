@@ -9,3 +9,5 @@ reports/
 next-env.d.ts
 *.tsbuildinfo
 lcov.info
+rapports/
+.scannerwork/

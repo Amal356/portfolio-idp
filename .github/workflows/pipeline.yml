@@ -1,0 +1,87 @@
+name: Pipeline
+# Runner auto-heberge et depot public : jamais de declenchement par pull_request,
+# sinon un inconnu pourrait executer son code sur notre machine.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['gitops/environnements/**', '**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+env:
+  VAULT_ROLE_ID: ${{ secrets.VAULT_ROLE_ID }}
+  VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
+
+jobs:
+  qualite:
+    name: Qualite et SonarQube
+    runs-on: [self-hosted, tp-admin]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - name: Linting, tests et build
+        run: bash ci/qualite.sh
+      - name: SonarQube et Quality Gate
+        run: bash ci/sonar.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: rapports-qualite, path: rapports/, if-no-files-found: ignore}
+
+  securite:
+    name: GitGuardian, Snyk, Checkov
+    needs: qualite
+    runs-on: [self-hosted, tp-admin]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 0}
+      - name: Analyses de securite
+        run: bash ci/securite.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: rapports-securite, path: rapports/, if-no-files-found: ignore}
+
+  images:
+    name: Images, Trivy, Harbor
+    needs: securite
+    runs-on: [self-hosted, tp-admin]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construire, analyser et publier
+        run: bash ci/images.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: rapports-images, path: rapports/, if-no-files-found: ignore}
+
+  deploiement:
+    name: Deploiement GitOps
+    needs: images
+    runs-on: [self-hosted, tp-admin]
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Demander la nouvelle version a ArgoCD
+        run: bash ci/deployer.sh
+
+  notification:
+    name: Slack
+    needs: [qualite, securite, images, deploiement]
+    if: always()
+    runs-on: [self-hosted, tp-admin]
+    timeout-minutes: 5
+    env:
+      STATUT: ${{ needs.deploiement.result == 'success' && 'succes' || 'echec' }}
+      LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ci/notifier.sh "$STATUT" "GitHub Actions" "$LIEN"

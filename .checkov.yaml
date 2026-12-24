@@ -1,0 +1,12 @@
+# Regles ignorees, avec la raison de chaque choix
+compact: true
+quiet: true
+framework: [dockerfile, helm, github_actions, gitlab_ci]
+skip-path: [node_modules, rapports, .next, gitops]
+skip-check:
+  - CKV_K8S_21  # l'espace de noms est fourni par ArgoCD, pas par le chart
+  - CKV_K8S_11  # une limite de processeur ralentirait les pods sans proteger le noeud
+  - CKV_K8S_15  # chaque image a une version unique (le commit) : inutile de la retelecharger
+  - CKV_K8S_43  # meme raison : la version identifie deja le commit
+  - CKV_K8S_40  # 1000 est l'utilisateur "node" de l'image officielle
+  - CKV_K8S_38  # le backend a besoin de son jeton pour s'identifier aupres de Vault

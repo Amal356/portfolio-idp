@@ -1,0 +1,52 @@
+# Memes etapes que GitHub Actions et Jenkins : la logique est dans ci/*.sh
+# Variables a definir (masquees) : VAULT_ROLE_ID, VAULT_SECRET_ID, DEPOT_JETON
+stages: [qualite, securite, images, deploiement, notification]
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  tags: [tp-admin]
+  artifacts:
+    when: always
+    paths: [rapports/]
+    expire_in: 2 weeks
+
+variables:
+  GIT_DEPTH: "0"
+
+qualite:
+  stage: qualite
+  script:
+    - bash ci/qualite.sh
+    - bash ci/sonar.sh
+
+securite:
+  stage: securite
+  script: [bash ci/securite.sh]
+  artifacts:
+    when: always
+    paths: [rapports/]
+    reports: {junit: rapports/checkov.xml}
+
+images:
+  stage: images
+  script: [bash ci/images.sh]
+
+deploiement:
+  stage: deploiement
+  variables: {BRANCHE: $CI_DEFAULT_BRANCH}
+  script:
+    - git remote set-url origin "https://pipeline:${DEPOT_JETON}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - bash ci/deployer.sh
+
+notification-succes:
+  stage: notification
+  when: on_success
+  script: [bash ci/notifier.sh succes "GitLab CI" "$CI_PIPELINE_URL"]
+
+notification-echec:
+  stage: notification
+  when: on_failure
+  script: [bash ci/notifier.sh echec "GitLab CI" "$CI_PIPELINE_URL"]
